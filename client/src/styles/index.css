@@ -1,0 +1,624 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Terminal container */
+.terminal-container {
+  background-color: #1a1b26;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* xterm.js overrides */
+.xterm {
+  padding: 8px;
+}
+
+.xterm-viewport {
+  overflow-y: auto !important;
+}
+
+/* Terminal wrapper - MUST use absolute positioning for xterm to work */
+.terminal-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  transition: padding-bottom 0.2s ease;
+}
+
+.terminal-toolbar {
+  flex-shrink: 0;
+}
+
+.terminal-container {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.terminal-container .xterm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px;
+}
+
+.terminal-container .xterm-viewport {
+  background-color: transparent !important;
+  overflow-y: scroll !important;
+  scrollbar-width: thin;
+}
+
+/* Ensure xterm scrolling works properly */
+.terminal-container .xterm {
+  height: 100% !important;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+.terminal-container .xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+.terminal-container .xterm-screen {
+  width: 100% !important;
+}
+
+/* File manager */
+.file-entry {
+  @apply flex items-center gap-3 px-3 py-2 hover:bg-gray-700/50 rounded-lg cursor-pointer transition-colors;
+}
+
+.file-entry.selected {
+  @apply bg-blue-600/20 border border-blue-500/50;
+}
+
+/* Custom button styles */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-gray-700 hover:bg-gray-600 text-gray-100 px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Input styles */
+.input {
+  @apply bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+.input-error {
+  @apply border-red-500 focus:ring-red-500;
+}
+
+/* Card styles */
+.card {
+  @apply bg-gray-800 border border-gray-700 rounded-xl;
+}
+
+/* Tab styles */
+.tab {
+  @apply px-4 py-2 font-medium transition-colors border-b-2 border-transparent;
+}
+
+.tab.active {
+  @apply text-blue-400 border-blue-400;
+}
+
+.tab:not(.active) {
+  @apply text-gray-400 hover:text-gray-200;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 bg-gray-700 rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-blue-500 transition-all duration-300;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin h-5 w-5 border-2 border-current border-t-transparent rounded-full;
+}
+
+/* Toast notifications */
+.toast {
+  @apply px-4 py-3 rounded-lg shadow-lg flex items-center gap-3;
+}
+
+.toast-success {
+  @apply bg-green-600 text-white;
+}
+
+.toast-error {
+  @apply bg-red-600 text-white;
+}
+
+.toast-info {
+  @apply bg-blue-600 text-white;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  @apply flex items-center gap-2 text-sm text-gray-400;
+}
+
+.breadcrumb-item {
+  @apply hover:text-blue-400 cursor-pointer transition-colors;
+}
+
+.breadcrumb-separator {
+  @apply text-gray-600;
+}
+
+/* Modal */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/70 flex items-center justify-center z-50;
+}
+
+.modal-content {
+  @apply bg-gray-800 rounded-xl border border-gray-700 shadow-2xl max-w-md w-full mx-4;
+}
+
+/* Sidebar */
+.sidebar {
+  @apply w-64 bg-gray-800 border-r border-gray-700 flex flex-col;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 text-gray-300 hover:bg-gray-700/50 cursor-pointer transition-colors;
+}
+
+.sidebar-item.active {
+  @apply bg-blue-600/20 text-blue-400 border-l-2 border-blue-400;
+}
+
+/* Badge */
+.badge {
+  @apply px-2 py-0.5 text-xs font-medium rounded-full;
+}
+
+.badge-success {
+  @apply bg-green-600/20 text-green-400;
+}
+
+.badge-warning {
+  @apply bg-yellow-600/20 text-yellow-400;
+}
+
+.badge-error {
+  @apply bg-red-600/20 text-red-400;
+}
+
+.badge-info {
+  @apply bg-blue-600/20 text-blue-400;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+
+/* Mobile navigation bar (bottom) */
+.mobile-nav {
+  @apply fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 z-40;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-nav-items {
+  @apply flex justify-around items-center h-16;
+}
+
+.mobile-nav-item {
+  @apply flex flex-col items-center justify-center gap-1 p-2 text-gray-400 transition-colors;
+  min-width: 64px;
+}
+
+.mobile-nav-item.active {
+  @apply text-cyan-400;
+}
+
+.mobile-nav-item span {
+  @apply text-xs;
+}
+
+/* Mobile header */
+.mobile-header {
+  @apply fixed top-0 left-0 right-0 h-14 bg-gray-800 border-b border-gray-700 z-40 flex items-center justify-between px-4;
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Mobile content area */
+.mobile-content {
+  padding-top: calc(3.5rem + env(safe-area-inset-top));
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Terminal page needs special handling on mobile - fixed height with proper offset */
+.mobile-content.terminal-page {
+  position: fixed;
+  top: calc(3.5rem + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  bottom: calc(4rem + env(safe-area-inset-bottom));
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  min-height: auto;
+  height: auto;
+}
+
+/* Mobile terminal adjustments */
+@media (max-width: 768px) {
+  .terminal-container {
+    border-radius: 0;
+  }
+
+  .terminal-container .xterm {
+    padding: 4px;
+  }
+
+  .terminal-wrapper {
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* When keyboard is open, reduce terminal height */
+  .terminal-wrapper.keyboard-open {
+    /* Height is controlled by inline style for dynamic keyboard height */
+  }
+
+  /* Hide desktop sidebar */
+  .desktop-sidebar {
+    display: none !important;
+  }
+
+  /* Show mobile nav */
+  .mobile-nav {
+    display: block;
+  }
+
+  /* Adjust modal for mobile */
+  .modal-content {
+    @apply mx-2 max-w-full;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+
+  /* Cards stack on mobile */
+  .card {
+    @apply rounded-lg;
+  }
+
+  /* Adjust header on mobile */
+  .page-header {
+    @apply px-4 py-3;
+  }
+
+  /* Touch-friendly buttons */
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    @apply min-h-[44px] px-4;
+  }
+
+  /* Touch-friendly inputs */
+  .input {
+    @apply min-h-[44px] text-base;
+  }
+}
+
+/* Hide mobile nav on desktop */
+@media (min-width: 769px) {
+  .mobile-nav {
+    display: none !important;
+  }
+
+  .mobile-header {
+    display: none !important;
+  }
+}
+
+/* Mobile keyboard trigger button */
+.mobile-keyboard-btn {
+  @apply fixed right-4 z-40 bg-cyan-600 hover:bg-cyan-500 text-white p-3 rounded-full shadow-lg;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.mobile-keyboard-btn:active {
+  transform: scale(0.95);
+}
+
+/* Hidden input for mobile keyboard */
+.mobile-keyboard-input {
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  padding: 0;
+  border: none;
+  pointer-events: none;
+}
+
+/* Quick actions for mobile terminal */
+.mobile-quick-actions {
+  @apply flex gap-2 p-2 bg-gray-800 border-b border-gray-700 overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.quick-action-btn {
+  @apply bg-gray-700 hover:bg-gray-600 text-white px-3 py-1.5 rounded text-xs whitespace-nowrap flex items-center gap-1;
+}
+
+/* Swipe indicator */
+.swipe-indicator {
+  @apply w-10 h-1 bg-gray-600 rounded-full mx-auto my-2;
+}
+
+/* Pull to refresh indicator */
+.pull-refresh {
+  @apply flex items-center justify-center py-4 text-gray-400;
+}
+
+/* Mobile server list */
+.mobile-server-card {
+  @apply bg-gray-800 rounded-lg p-4 border border-gray-700 active:bg-gray-700 transition-colors;
+}
+
+/* Touch ripple effect */
+.touch-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.touch-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.touch-ripple:active::after {
+  width: 200%;
+  height: 200%;
+}
+
+/* Landscape mode adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .virtual-keyboard {
+    @apply flex-row flex-wrap;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+
+  .keyboard-row {
+    @apply flex-wrap;
+  }
+
+  .mobile-nav {
+    @apply hidden;
+  }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  .mobile-content {
+    /* Fix for iOS Safari bottom bar */
+    min-height: -webkit-fill-available;
+  }
+
+  input, textarea, select {
+    /* Prevent zoom on input focus */
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   TERMINAL TOUCH OPTIMIZATIONS
+   ============================================ */
+
+/* Make terminal focusable on mobile */
+.terminal-container {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Terminal touch scrolling */
+.xterm-viewport {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Improve text selection on mobile */
+@media (max-width: 768px) {
+  .xterm-screen {
+    cursor: text;
+  }
+
+  /* Long press to select text */
+  .xterm .xterm-rows {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Terminal wrapper handles keyboard via inline style */
+}
+
+/* Mobile quick actions bar */
+.mobile-terminal-actions {
+  @apply flex items-center gap-1 px-2 py-1.5 bg-gray-800 border-b border-gray-700 overflow-x-auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-terminal-action {
+  @apply flex items-center gap-1 px-3 py-1.5 bg-gray-700 hover:bg-gray-600 active:bg-gray-500 rounded text-xs text-white whitespace-nowrap transition-colors;
+  min-height: 32px;
+}
+
+/* Connection status indicator for mobile */
+.mobile-connection-status {
+  @apply fixed top-14 left-0 right-0 py-1 text-center text-xs z-30;
+}
+
+.mobile-connection-status.connecting {
+  @apply bg-yellow-600/90 text-white;
+}
+
+.mobile-connection-status.connected {
+  @apply bg-green-600/90 text-white;
+  animation: fadeOut 2s forwards;
+  animation-delay: 1s;
+}
+
+.mobile-connection-status.error {
+  @apply bg-red-600/90 text-white;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Server card for mobile */
+.mobile-server-item {
+  @apply flex items-center gap-3 p-4 bg-gray-800 border border-gray-700 rounded-lg active:bg-gray-700 transition-colors;
+}
+
+.mobile-server-item .status-dot {
+  @apply w-2.5 h-2.5 rounded-full flex-shrink-0;
+}
+
+.mobile-server-item .status-dot.online {
+  @apply bg-green-500;
+}
+
+.mobile-server-item .status-dot.offline {
+  @apply bg-gray-500;
+}
+
+/* Floating action button */
+.fab {
+  @apply fixed z-30 w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95;
+}
+
+.fab-primary {
+  @apply bg-cyan-600 hover:bg-cyan-500 text-white;
+}
+
+.fab-secondary {
+  @apply bg-gray-700 hover:bg-gray-600 text-white;
+}
+
+/* Bottom sheet for mobile */
+.bottom-sheet {
+  @apply fixed bottom-0 left-0 right-0 bg-gray-800 rounded-t-2xl border-t border-gray-700 z-50;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-sheet.open {
+  transform: translateY(0);
+}
+
+.bottom-sheet-handle {
+  @apply w-12 h-1 bg-gray-600 rounded-full mx-auto my-3;
+}
+
+/* Gesture area for swipe actions */
+.gesture-area {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  z-index: 20;
+}
+
+.gesture-area.left {
+  left: 0;
+}
+
+.gesture-area.right {
+  right: 0;
+}
+
+/* Haptic feedback simulation */
+@media (max-width: 768px) {
+  .haptic {
+    transition: transform 0.1s ease;
+  }
+
+  .haptic:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Pinch to zoom disabled in terminal */
+.no-pinch-zoom {
+  touch-action: pan-x pan-y;
+}
+
+/* Double tap protection */
+.no-double-tap-zoom {
+  touch-action: manipulation;
+}
